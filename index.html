@@ -1,148 +1,356 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Renk Usta | Boya Badana</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { font-family: Poppins, Arial, sans-serif; background: #faf7f2; color: #1f2937; }
-    nav { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 16px 8%; background: rgba(255,255,255,0.92); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
-    .logo { font-size: 24px; font-weight: 700; }
-    .logo span { color: #f97316; }
-    nav a { margin-left: 22px; color: #1f2937; text-decoration: none; font-weight: 500; }
-    nav a:hover { color: #f97316; }
-    header { text-align: center; color: #fff; padding: 120px 20px; background: linear-gradient(120deg, #0f172a, #0f766e, #f97316, #db2777); background-size: 300% 300%; animation: akis 12s ease infinite; }
-    @keyframes akis { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-    header h1 { font-size: clamp(32px, 6vw, 58px); margin-bottom: 14px; }
-    header p { font-size: 19px; font-weight: 300; margin-bottom: 34px; }
-    .btn { display: inline-block; background: #f97316; color: #fff; border: none; padding: 14px 34px; border-radius: 40px; font: 500 16px Poppins, Arial, sans-serif; cursor: pointer; text-decoration: none; transition: 0.3s; }
-    .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(249,115,22,0.45); }
-    section { padding: 70px 8%; text-align: center; }
-    h2 { font-size: 30px; margin-bottom: 34px; }
-    .kartlar { display: flex; flex-wrap: wrap; gap: 26px; justify-content: center; }
-    .kart { background: #fff; width: 270px; padding: 34px 22px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.07); transition: 0.3s; }
-    .kart:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.14); }
-    .ikon { font-size: 44px; }
-    .fiyat { color: #f97316; font-weight: 700; font-size: 20px; margin-top: 14px; }
-    .oda { max-width: 620px; height: 300px; margin: 0 auto; position: relative; border-radius: 20px; overflow: hidden; background: #a7c4bc; transition: background 0.5s; box-shadow: 0 14px 34px rgba(0,0,0,0.15); }
-    .zemin { position: absolute; bottom: 0; width: 100%; height: 70px; background: #b08968; }
-    .koltuk { position: absolute; bottom: 45px; left: 50%; transform: translateX(-50%); width: 260px; height: 80px; background: #334155; border-radius: 30px 30px 12px 12px; }
-    .koltuk::after { content: ""; position: absolute; bottom: 0; left: -22px; right: -22px; height: 46px; background: #475569; border-radius: 16px; }
-    .tablo { position: absolute; top: 45px; left: 50%; transform: translateX(-50%); width: 130px; height: 85px; border: 7px solid #fff; background: linear-gradient(135deg, #fbbf24, #db2777); }
-    .renkler { margin-top: 24px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-    .renkler button { width: 46px; height: 46px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.25); cursor: pointer; }
-    .koyu { background: #0f172a; color: #fff; }
-    .adim { width: 220px; }
-    .adim b { display: inline-block; width: 56px; height: 56px; line-height: 56px; border-radius: 50%; background: #f97316; font-size: 22px; margin-bottom: 12px; }
-    .hesap { background: #fff; max-width: 460px; margin: 0 auto; padding: 36px; border-radius: 24px; box-shadow: 0 16px 40px rgba(0,0,0,0.12); text-align: left; }
-    label { display: block; margin: 16px 0 6px; font-weight: 500; }
-    input[type=number], select { width: 100%; padding: 13px; font-size: 16px; border: 2px solid #e5e7eb; border-radius: 12px; }
-    .hesap .btn { width: 100%; margin-top: 18px; }
-    #sonuc { margin-top: 20px; text-align: center; font-size: 23px; font-weight: 700; color: #0f766e; }
-    footer { background: #0f172a; color: #cbd5e1; text-align: center; padding: 34px; line-height: 2; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renk Usta | Boya Badana</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--koyu:#14213d;--vurgu:#d9622b;--krem:#f6f1ea;--gri:#6b7280;--cizgi:#e8e0d5}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{font-family:Manrope,Segoe UI,Arial,sans-serif;background:var(--krem);color:var(--koyu);line-height:1.6}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:15px 6%;background:rgba(246,241,234,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--cizgi)}
+.logo{font-family:Fraunces,Georgia,serif;font-size:25px}
+.logo i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--vurgu);margin-right:8px}
+.menu{display:flex;gap:26px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.menu a:hover{color:var(--vurgu)}
+.btn{display:inline-block;border:0;border-radius:50px;padding:14px 28px;font-weight:800;background:var(--vurgu);color:#fff;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(217,98,43,.35)}
+.btn.bos{background:transparent;color:var(--koyu);border:2px solid var(--koyu);padding:12px 26px}
+.kap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:84px 0}
+.ust{font-size:13px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--vurgu)}
+h2{font-size:clamp(28px,4vw,42px);margin:8px 0 12px}
+.alt{color:var(--gri);max-width:560px;margin-bottom:34px}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero h1{font-size:clamp(38px,5.4vw,66px);margin:14px 0 18px}
+.hero h1 em{color:var(--vurgu)}
+.hero p{font-size:18px;color:var(--gri);margin-bottom:28px}
+.dugmeler{display:flex;gap:12px;flex-wrap:wrap}
+.cerceve{border-radius:26px;overflow:hidden;box-shadow:0 30px 60px rgba(20,33,61,.22);line-height:0}
+.cerceve svg{width:100%;height:auto}
+.serit{background:var(--koyu);color:#fff}
+.serit .kap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:28px;padding-bottom:28px}
+.serit b{display:block;font-size:17px}.serit span{font-size:14px;color:#aeb8cc}
+.studyo{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}
+.panel{background:#fff;border-radius:24px;padding:24px;box-shadow:0 14px 40px rgba(20,33,61,.08)}
+.sekme{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.sekme button{border:1.5px solid var(--cizgi);background:#fff;border-radius:40px;padding:7px 15px;font-size:14px;font-weight:600}
+.sekme button.secili{background:var(--koyu);border-color:var(--koyu);color:#fff}
+.kartela{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;max-height:390px;overflow:auto;padding:3px}
+.renk{border:1px solid var(--cizgi);background:#fff;border-radius:12px;overflow:hidden;text-align:left;transition:.2s}
+.renk:hover{transform:translateY(-3px)}
+.renk.secili{outline:3px solid var(--koyu)}
+.renk i{display:block;height:50px}
+.renk span{display:block;padding:5px 7px;font-size:11px;font-weight:800;line-height:1.35}
+.renk small{display:block;font-weight:400;color:var(--gri)}
+.ozel{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;font-weight:600}
+.ozel input{width:52px;height:38px;border:0;background:none;cursor:pointer}
+.secim{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.secim .daire{width:52px;height:52px;border-radius:14px;border:1px solid var(--cizgi)}
+.secim div{flex:1;min-width:130px;line-height:1.35}
+.secim small{color:var(--gri);display:block}
+.kopya{border:1.5px solid var(--cizgi);background:#fff;border-radius:40px;padding:8px 16px;font-size:14px;font-weight:800}
+.ayar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
+.ayar .sekme{margin:0}
+.turler{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tur{display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;border:2px solid transparent;transition:.25s;text-align:left;width:100%}
+.tur:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(20,33,61,.13)}
+.tur.secili{border-color:var(--vurgu)}
+.ornek{display:block;height:170px;position:relative}
+.ornek::after{content:"";position:absolute;inset:0}
+.mat::after{background:linear-gradient(115deg,rgba(255,255,255,.06),rgba(0,0,0,.06))}
+.ipek::after{background:radial-gradient(ellipse at 30% 25%,rgba(255,255,255,.45),transparent 62%)}
+.saten::after{background:linear-gradient(115deg,transparent 24%,rgba(255,255,255,.75) 36%,transparent 47%,transparent 56%,rgba(255,255,255,.4) 62%,transparent 72%)}
+.tur .ic{display:block;padding:22px}
+.tur h3{font-size:22px}
+.tur p{font-size:14px;color:var(--gri);margin:8px 0}
+.olcu{display:flex;justify-content:space-between;font-size:13px;border-top:1px solid var(--cizgi);padding:7px 0}
+.fiyat{display:block;font-size:24px;font-weight:800;color:var(--vurgu);margin-top:8px}
+.once{position:relative;line-height:0;border-radius:24px;overflow:hidden;box-shadow:0 24px 50px rgba(20,33,61,.18)}
+.once svg{width:100%;height:auto;display:block}
+.once .eski{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.once .cubuk{position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:#fff}
+.once .cubuk::after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:40px;padding:14px 12px;font-size:13px;line-height:1;white-space:nowrap}
+.once input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.etiket{position:absolute;top:16px;background:rgba(20,33,61,.8);color:#fff;border-radius:40px;padding:8px 16px;font-size:13px;font-weight:800;line-height:1.2}
+.adimlar{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.adim{background:#fff;border-radius:20px;padding:26px}
+.adim b{font-family:Fraunces,Georgia,serif;font-size:42px;color:var(--vurgu);display:block}
+.koyu{background:var(--koyu);color:#fff}
+.koyu .alt{color:#aeb8cc}
+.hesapla{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+.hesapla .panel{color:var(--koyu)}
+label{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
+input[type=number],select{width:100%;padding:13px 14px;border:1.5px solid var(--cizgi);border-radius:12px;background:#fff}
+.uclu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+details{margin-top:16px;background:var(--krem);border-radius:14px;padding:12px 16px}
+summary{cursor:pointer;font-weight:800}
+.onay{display:flex;gap:10px;align-items:center}
+.ozet{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:28px}
+.satir{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15px}
+#sonuc{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,3.4vw,38px);margin:22px 0 6px;color:#ffb38a}
+.sss{max-width:760px}
+.sss details{background:#fff;padding:18px 22px}
+.sss p{color:var(--gri);margin-top:8px}
+footer{background:#0d1630;color:#aeb8cc;padding:52px 0 30px}
+footer .kap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+footer h3{color:#fff;margin-bottom:10px}
+@media(max-width:880px){.hero,.studyo,.hesapla,.turler{grid-template-columns:1fr}.adimlar,.serit .kap{grid-template-columns:1fr 1fr}footer .kap{grid-template-columns:1fr}.menu{gap:14px;font-size:14px}section{padding:56px 0}}
+</style>
 </head>
 <body>
-  <nav>
-    <div class="logo">🎨 Renk<span>Usta</span></div>
+<nav>
+  <a href="#" class="logo"><i></i>Renk Usta</a>
+  <div class="menu"><a href="#studyo">Renk Stüdyosu</a><a href="#boyalar">Boyalar</a><a href="#donusum">Dönüşüm</a><a href="#teklif">Fiyat Al</a><a href="#iletisim">İletişim</a></div>
+</nav>
+
+<div class="kap hero">
+  <div>
+    <span class="ust">Boya · Badana · Dekorasyon</span>
+    <h1>Duvarlarınız <em>yeniden</em> nefes alsın</h1>
+    <p>Rengi ekranda deneyin, boya türünü seçin, fiyatınızı saniyeler içinde öğrenin.</p>
+    <div class="dugmeler"><a class="btn" href="#teklif">Fiyat Hesapla</a><a class="btn bos" href="#studyo">Rengini Dene</a></div>
+  </div>
+  <div class="cerceve" id="heroOda"></div>
+</div>
+
+<div class="serit"><div class="kap">
+  <div><b>Ücretsiz keşif</b><span>Alanı yerinde ölçüyoruz</span></div>
+  <div><b>Net fiyat</b><span>Sürpriz ödeme yok</span></div>
+  <div><b>Temiz çalışma</b><span>Eşyalar örtülür</span></div>
+  <div><b>Zamanında teslim</b><span>Söz verilen günde</span></div>
+</div></div>
+
+<section id="studyo"><div class="kap">
+  <span class="ust">Renk Stüdyosu</span>
+  <h2>Odanızı boyamadan görün</h2>
+  <p class="alt">Kartelasından bir renk seçin ya da kendi renginizi oluşturun. Her rengin kodu altında yazıyor.</p>
+  <div class="studyo">
     <div>
-      <a href="#hizmetler">Hizmetler</a>
-      <a href="#dene">Renk Dene</a>
-      <a href="#hesapla">Fiyat Al</a>
-      <a href="#iletisim">İletişim</a>
+      <div class="cerceve" id="oda"></div>
+      <div class="ayar">
+        <div class="sekme" id="turSekme"></div>
+        <div class="sekme"><button id="gunduz" class="secili">☀️ Gündüz</button><button id="aksam">🌙 Akşam</button></div>
+      </div>
+      <div class="panel secim">
+        <span class="daire" id="daire"></span>
+        <div><b id="renkAdi"></b><small id="renkKodu"></small></div>
+        <button class="kopya" id="kopyala">Kodu kopyala</button>
+        <a class="btn" href="#teklif">Bu renkle fiyat al</a>
+      </div>
     </div>
-  </nav>
-
-  <header>
-    <h1>Evinize Yeni Bir Renk Katın</h1>
-    <p>Temiz işçilik · Zamanında teslim · Uygun fiyat</p>
-    <a href="#hesapla" class="btn">Hemen Fiyat Hesapla</a>
-  </header>
-
-  <section id="hizmetler">
-    <h2>Hizmetlerimiz</h2>
-    <div class="kartlar">
-      <div class="kart"><div class="ikon">🖌️</div><h3>Plastik Boya</h3><p>Ekonomik ve pratik çözüm</p><p class="fiyat">150 TL / m²</p></div>
-      <div class="kart"><div class="ikon">💧</div><h3>Silikonlu Boya</h3><p>Silinebilir, dayanıklı yüzey</p><p class="fiyat">200 TL / m²</p></div>
-      <div class="kart"><div class="ikon">✨</div><h3>Saten Boya</h3><p>Parlak ve şık görünüm</p><p class="fiyat">250 TL / m²</p></div>
+    <div class="panel">
+      <div class="sekme" id="aile"></div>
+      <div class="kartela" id="kartela"></div>
+      <label class="ozel"><input type="color" id="ozel" value="#8fae9b"> Kendi rengini seç</label>
     </div>
-  </section>
+  </div>
+</div></section>
 
-  <section id="dene">
-    <h2>Duvar Rengini Deneyin</h2>
-    <div class="oda" id="oda">
-      <div class="tablo"></div>
-      <div class="zemin"></div>
-      <div class="koltuk"></div>
-    </div>
-    <div class="renkler">
-      <button style="background:#a7c4bc" onclick="boya('#a7c4bc')" title="Adaçayı"></button>
-      <button style="background:#f2cc8f" onclick="boya('#f2cc8f')" title="Hardal"></button>
-      <button style="background:#e5989b" onclick="boya('#e5989b')" title="Gül kurusu"></button>
-      <button style="background:#90b4ce" onclick="boya('#90b4ce')" title="Gök mavisi"></button>
-      <button style="background:#d6ccc2" onclick="boya('#d6ccc2')" title="Krem"></button>
-    </div>
-  </section>
+<section id="boyalar" style="background:#efe7dc"><div class="kap">
+  <span class="ust">Boya Türleri</span>
+  <h2>Aynı renk, üç farklı duruş</h2>
+  <p class="alt">Seçtiğiniz rengin ışığı nasıl yansıttığını karşılaştırın. Karta tıklayınca oda da değişir.</p>
+  <div class="turler" id="turler"></div>
+</div></section>
 
-  <section class="koyu">
-    <h2>Nasıl Çalışıyoruz?</h2>
-    <div class="kartlar">
-      <div class="adim"><b>1</b><h3>Keşif</h3><p>Alanı ölçüyoruz</p></div>
-      <div class="adim"><b>2</b><h3>Teklif</h3><p>Net fiyat veriyoruz</p></div>
-      <div class="adim"><b>3</b><h3>Boyama</h3><p>Eşyaları koruyup boyuyoruz</p></div>
-      <div class="adim"><b>4</b><h3>Teslim</h3><p>Temizleyip teslim ediyoruz</p></div>
-    </div>
-  </section>
+<section id="donusum"><div class="kap">
+  <span class="ust">Dönüşüm</span>
+  <h2>Öncesi ve sonrası</h2>
+  <p class="alt">Çubuğu sağa sola sürükleyin. (Temsili görseldir.)</p>
+  <div class="once">
+    <div id="sonra"></div>
+    <div class="eski" id="eski"></div>
+    <div class="cubuk" id="cubuk"></div>
+    <span class="etiket" style="left:16px">Önce</span><span class="etiket" style="right:16px">Sonra</span>
+    <input type="range" id="kaydir" min="0" max="100" value="50" aria-label="Öncesi sonrası kaydırıcı">
+  </div>
+</div></section>
 
-  <section id="hesapla">
-    <h2>Fiyat Hesaplama</h2>
-    <div class="hesap">
-      <label for="tur">Boya türü</label>
-      <select id="tur">
-        <option value="150">Plastik Boya</option>
-        <option value="200">Silikonlu Boya</option>
-        <option value="250">Saten Boya</option>
-      </select>
+<section style="padding-top:0"><div class="kap">
+  <span class="ust">Süreç</span><h2>Nasıl çalışıyoruz?</h2><p class="alt">Dört adımda teslim.</p>
+  <div class="adimlar">
+    <div class="adim"><b>01</b><h3>Keşif</h3><p>Duvarları ölçüp yüzeyi kontrol ediyoruz.</p></div>
+    <div class="adim"><b>02</b><h3>Teklif</h3><p>Renk ve boya türüne göre net fiyat veriyoruz.</p></div>
+    <div class="adim"><b>03</b><h3>Uygulama</h3><p>Eşyaları koruyor, astar ve boyayı uyguluyoruz.</p></div>
+    <div class="adim"><b>04</b><h3>Teslim</h3><p>Ortalığı temizleyip birlikte kontrol ediyoruz.</p></div>
+  </div>
+</div></section>
+
+<section class="koyu" id="teklif"><div class="kap">
+  <span class="ust">Fiyat Al</span><h2>Metrekareyi yazın, fiyatı görün</h2>
+  <p class="alt">Boyanacak alanı biliyorsanız doğrudan yazın, bilmiyorsanız oda ölçüsünden hesaplayın.</p>
+  <div class="hesapla">
+    <div class="panel">
       <label for="metrekare">Boyanacak alan (m²)</label>
       <input type="number" id="metrekare" min="1" placeholder="Örn: 100">
-      <label><input type="checkbox" id="tavan"> Tavan da boyansın (+%20)</label>
-      <button class="btn" onclick="hesapla()">Hesapla</button>
-      <p id="sonuc"></p>
+      <details>
+        <summary>m² bilmiyorum, oda ölçüsünden hesapla</summary>
+        <div class="uclu">
+          <div><label for="en">En (m)</label><input type="number" id="en" min="0" step="0.1"></div>
+          <div><label for="boy">Boy (m)</label><input type="number" id="boy" min="0" step="0.1"></div>
+          <div><label for="yuk">Yükseklik</label><input type="number" id="yuk" min="0" step="0.1" value="2.7"></div>
+        </div>
+        <button class="kopya" id="olc" style="margin-top:12px">Duvar alanını hesapla</button>
+      </details>
+      <label for="tur">Boya türü</label>
+      <select id="tur"></select>
+      <label class="onay"><input type="checkbox" id="tavan"> Tavan da boyansın (+%20)</label>
+      <button class="btn" id="hesap" style="width:100%;margin-top:12px">Hesapla</button>
     </div>
-  </section>
+    <div class="ozet">
+      <h3>Teklif Özeti</h3>
+      <div class="satir"><span>Renk</span><b id="oRenk"></b></div>
+      <div class="satir"><span>Boya türü</span><b id="oTur"></b></div>
+      <div class="satir"><span>Alan</span><b id="oAlan">-</b></div>
+      <div class="satir"><span>Tahmini boya (2 kat)</span><b id="oLitre">-</b></div>
+      <p id="sonuc">Toplam fiyat: -</p>
+    </div>
+  </div>
+</div></section>
 
-  <footer id="iletisim">
-    <p><strong>Renk Usta Boya Badana</strong></p>
-    <p>📞 0500 000 00 00 </p>
-    
-  </footer>
+<section><div class="kap sss">
+  <span class="ust">Merak Edilenler</span><h2>Sık sorulan sorular</h2><br>
+  <details><summary>Boyama ne kadar sürer?</summary><p>Alanın büyüklüğüne ve yüzeyin durumuna göre değişir. Keşifte gün bilgisini veriyoruz.</p></details>
+  <details><summary>Eşyaları boşaltmam gerekir mi?</summary><p>Hayır. Eşyaları ortaya toplayıp üzerlerini örtüyoruz.</p></details>
+  <details><summary>Ekrandaki renk duvarda aynı görünür mü?</summary><p>Ekran ve ışık farkı yüzünden ton değişebilir. Uygulamadan önce küçük bir deneme yapmak en doğrusu.</p></details>
+</div></section>
 
-  <script>
-    function boya(renk) {
-      document.getElementById("oda").style.background = renk;
-    }
+<footer id="iletisim"><div class="kap">
+  <div><h3>Renk Usta</h3><p>Boya, badana ve dekorasyon işleri.</p></div>
+  <div><h3>İletişim</h3><p>📞 0500 000 00 00<br>✉️ bilgi@renkusta.example</p></div>
+  <div><h3>Çalışma Saatleri</h3><p>Pazartesi - Cumartesi<br>08.30 - 18.30</p></div>
+</div></footer>
 
-    function hesapla() {
-      const birimFiyat = Number(document.getElementById("tur").value);
-      const m2 = Number(document.getElementById("metrekare").value);
-      const sonuc = document.getElementById("sonuc");
+<script>
+const aileler = {
+  "Nötr": [["Kırık Beyaz","#F4F1EA"],["Fildişi","#EFE6D2"],["Kum","#D9C7A7"],["Vizon","#B8A694"],["İnci Gri","#D4D4D2"],["Duman","#9A9C9E"],["Antrasit","#45494F"],["Kaşmir","#CBB9A8"]],
+  "Sıcak": [["Şeftali","#F3C3A0"],["Somon","#E99A85"],["Kiremit","#B85C43"],["Terakota","#C8734F"],["Hardal","#D4A32C"],["Bal","#E5B968"],["Limon Kreması","#F3E5A4"],["Bordo","#7A2E3A"]],
+  "Yeşil": [["Adaçayı","#9CAF97"],["Nane","#BFDCCB"],["Fıstık","#B9C77A"],["Zeytin","#7C7F4C"],["Çam","#2F5D50"],["Okaliptüs","#6F9A8D"],["Yosun","#56683F"],["Su Yeşili","#A8D5CF"]],
+  "Mavi": [["Bebek Mavisi","#C5DCEB"],["Gök","#90B4CE"],["Petrol","#1F6073"],["Lacivert","#243B5E"],["Turkuaz","#4BA7A5"],["Denim","#5B7A99"],["Buz","#DCEAEE"],["Gece","#1C2A44"]],
+  "Pastel": [["Pudra","#EBC9C4"],["Gül Kurusu","#C98B8E"],["Lavanta","#C3B6D9"],["Leylak","#A893BF"],["Vanilya","#F7EBC6"],["Kayısı","#F6CDA6"],["Mürdüm","#6E4A67"],["Toz Pembe","#F2D7DC"]]
+};
+const turler = {
+  plastik:  {ad:"Plastik Boya",  fiyat:150, sinif:"mat",   gorunum:"Mat",       silme:"Az", not:"Yansıma yapmaz, duvardaki küçük kusurları gizler."},
+  silikonlu:{ad:"Silikonlu Boya",fiyat:200, sinif:"ipek",  gorunum:"İpek mat",  silme:"İyi", not:"Yumuşak bir ışıltısı vardır, silinebilir."},
+  saten:    {ad:"Saten Boya",    fiyat:250, sinif:"saten", gorunum:"Parlak",    silme:"Çok iyi", not:"Işığı belirgin yansıtır, renk daha canlı görünür."}
+};
+const $ = id => document.getElementById(id);
+const durum = {renk:"#9CAF97", ad:"Adaçayı", tur:"plastik", aksam:false, aile:"Yeşil", hesaplandi:false};
+let sayac = 0;
 
-      if (m2 <= 0) {
-        sonuc.textContent = "Lütfen geçerli bir metrekare girin.";
-        return;
-      }
+function oda(renk, tur, aksam, eski){
+  const k = "g" + (sayac++);
+  let isik = "";
+  if (tur === "silikonlu") isik = `<rect width="800" height="380" fill="url(#${k}i)"/>`;
+  if (tur === "saten") isik = `<polygon points="150,0 260,0 90,380 0,380 0,300" fill="url(#${k}s)"/><polygon points="330,0 372,0 200,380 158,380" fill="url(#${k}s)" opacity=".7"/><polygon points="700,0 790,0 640,380 560,380" fill="url(#${k}s)" opacity=".55"/><rect width="800" height="380" fill="url(#${k}i)"/>`;
+  const leke = eski ? `<g fill="#6b5a3e" opacity=".22"><ellipse cx="90" cy="80" rx="60" ry="34"/><ellipse cx="360" cy="300" rx="90" ry="28"/><ellipse cx="730" cy="120" rx="40" ry="70"/></g><path d="M250 0l18 60-22 40 30 55M620 380l-14-70 24-36" stroke="#6b5a3e" stroke-width="2" fill="none" opacity=".55"/>` : "";
+  const parkeler = Array.from({length:12},(_,i)=>`<path d="M${i*72} 380L${i*92-108} 500" stroke="#8a6244" stroke-width="2"/>`).join("");
+  return `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Salon görseli">
+  <defs>
+    <linearGradient id="${k}d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+    <radialGradient id="${k}i" cx=".3" cy=".25" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${k}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
+    <radialGradient id="${k}l"><stop offset="0" stop-color="#ffd27a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="380" fill="${renk}"/><rect width="800" height="380" fill="url(#${k}d)"/>${isik}${leke}
+  <rect width="800" height="16" fill="#fbf9f5"/>
+  <g><rect x="52" y="62" width="180" height="210" rx="6" fill="#fbf9f5"/><rect x="62" y="72" width="160" height="190" fill="${aksam?"#1b2a4a":"#bfe0f5"}"/>
+    ${aksam?'<circle cx="185" cy="112" r="17" fill="#f4efd8"/><g fill="#fff"><circle cx="95" cy="100" r="2"/><circle cx="130" cy="135" r="2"/><circle cx="102" cy="180" r="2"/></g>':'<circle cx="182" cy="115" r="20" fill="#ffd166"/><path d="M62 230Q110 180 150 220T222 205V262H62Z" fill="#8fbf8f"/>'}
+    <path d="M142 72v190M62 167h160" stroke="#fbf9f5" stroke-width="7"/><rect x="44" y="270" width="196" height="12" rx="3" fill="#e8e2d8"/></g>
+  <g><rect x="330" y="70" width="190" height="128" fill="#fbf9f5" stroke="#3a3330" stroke-width="7"/><circle cx="388" cy="125" r="30" fill="#d9622b"/><path d="M344 186l60-58 40 42 30-26 34 42z" fill="#14213d"/></g>
+  <rect y="370" width="800" height="12" fill="#fbf9f5"/>
+  <rect y="380" width="800" height="120" fill="#b98a63"/>${parkeler}<path d="M0 420h800M0 462h800" stroke="#8a6244" opacity=".4"/>
+  <ellipse cx="420" cy="456" rx="270" ry="32" fill="#efe6d8"/>
+  <ellipse cx="425" cy="432" rx="185" ry="12" fill="#000" opacity=".18"/>
+  <g><rect x="272" y="258" width="306" height="112" rx="34" fill="#3d4a66"/><rect x="246" y="318" width="358" height="92" rx="24" fill="#4a5878"/><rect x="290" y="312" width="132" height="54" rx="16" fill="#5b6a8c"/><rect x="428" y="312" width="132" height="54" rx="16" fill="#5b6a8c"/>
+    <rect x="300" y="278" width="62" height="54" rx="14" fill="#e9b44c" transform="rotate(-9 331 305)"/><rect x="492" y="280" width="62" height="54" rx="14" fill="#f4f1ea" transform="rotate(10 523 307)"/>
+    <path d="M272 408l-8 26M578 408l8 26" stroke="#2c2320" stroke-width="9" stroke-linecap="round"/></g>
+  <g><path d="M665 424V190" stroke="#2c2320" stroke-width="6"/><ellipse cx="665" cy="428" rx="36" ry="8" fill="#2c2320"/><path d="M632 160h66l20 58H612z" fill="#f4e6c8"/></g>
+  <g><g fill="#3f7652"><ellipse cx="750" cy="332" rx="17" ry="52"/><ellipse cx="723" cy="350" rx="15" ry="44" transform="rotate(-32 723 350)"/><ellipse cx="775" cy="350" rx="15" ry="44" transform="rotate(30 775 350)"/></g><path d="M722 382h56l-9 58h-38z" fill="#c8734f"/></g>
+  ${aksam?`<rect width="800" height="500" fill="#0b1230" opacity=".38"/><circle cx="665" cy="200" r="190" fill="url(#${k}l)"/>`:""}
+  </svg>`;
+}
 
-      let fiyat = m2 * birimFiyat;
-      if (document.getElementById("tavan").checked) {
-        fiyat = fiyat * 1.2;
-      }
+function ciz(){
+  const t = turler[durum.tur];
+  $("oda").innerHTML = oda(durum.renk, durum.tur, durum.aksam);
+  $("heroOda").innerHTML = oda(durum.renk, durum.tur, false);
+  $("sonra").innerHTML = oda(durum.renk, durum.tur, false);
+  $("daire").style.background = durum.renk;
+  $("renkAdi").textContent = durum.ad;
+  $("renkKodu").textContent = durum.renk + " · " + t.ad;
+  $("oRenk").textContent = durum.ad + " " + durum.renk;
+  $("oTur").textContent = t.ad;
+  $("tur").value = durum.tur;
+  document.querySelectorAll(".ornek").forEach(e => e.style.background = durum.renk);
+  document.querySelectorAll("[data-tur]").forEach(e => e.classList.toggle("secili", e.dataset.tur === durum.tur));
+  document.querySelectorAll(".renk").forEach(e => e.classList.toggle("secili", e.dataset.kod === durum.renk));
+  $("gunduz").classList.toggle("secili", !durum.aksam);
+  $("aksam").classList.toggle("secili", durum.aksam);
+  if (durum.hesaplandi) hesapla();
+}
 
-      sonuc.textContent = "Toplam fiyat: " + fiyat.toLocaleString("tr-TR") + " TL";
-    }
-  </script>
+function kartela(){
+  $("kartela").innerHTML = aileler[durum.aile].map(([ad,kod]) =>
+    `<button class="renk" data-kod="${kod}" data-ad="${ad}"><i style="background:${kod}"></i><span>${ad}<small>${kod}</small></span></button>`).join("");
+  document.querySelectorAll("#aile button").forEach(b => b.classList.toggle("secili", b.textContent === durum.aile));
+}
+
+function hesapla(){
+  const m2 = Number($("metrekare").value);
+  durum.hesaplandi = true;
+  if (!(m2 > 0)) {
+    $("oAlan").textContent = "-"; $("oLitre").textContent = "-";
+    $("sonuc").textContent = "Lütfen geçerli bir metrekare girin.";
+    return;
+  }
+  const tavan = $("tavan").checked;
+  let fiyat = m2 * turler[durum.tur].fiyat;
+  if (tavan) fiyat = fiyat * 1.2;
+  $("oAlan").textContent = m2.toLocaleString("tr-TR") + " m²" + (tavan ? " + tavan" : "");
+  $("oLitre").textContent = "yaklaşık " + Math.ceil(m2 * (tavan ? 1.2 : 1) * 2 / 10) + " litre";
+  $("sonuc").textContent = "Toplam fiyat: " + fiyat.toLocaleString("tr-TR") + " TL";
+}
+
+$("aile").innerHTML = Object.keys(aileler).map(a => `<button>${a}</button>`).join("");
+$("turSekme").innerHTML = Object.entries(turler).map(([k,t]) => `<button data-tur="${k}">${t.ad}</button>`).join("");
+$("tur").innerHTML = Object.entries(turler).map(([k,t]) => `<option value="${k}">${t.ad} (${t.fiyat} TL / m²)</option>`).join("");
+$("turler").innerHTML = Object.entries(turler).map(([k,t]) =>
+  `<button class="tur" data-tur="${k}"><span class="ornek ${t.sinif}"></span><span class="ic"><h3>${t.ad}</h3><p>${t.not}</p><span class="olcu"><span>Görünüm</span><b>${t.gorunum}</b></span><span class="olcu"><span>Silinebilirlik</span><b>${t.silme}</b></span><span class="fiyat">${t.fiyat} TL / m²</span></span></button>`).join("");
+$("eski").innerHTML = oda("#C9BC9A", "plastik", false, true);
+
+$("aile").onclick = e => { if (e.target.tagName === "BUTTON") { durum.aile = e.target.textContent; kartela(); ciz(); } };
+$("kartela").onclick = e => { const b = e.target.closest(".renk"); if (b) { durum.renk = b.dataset.kod; durum.ad = b.dataset.ad; ciz(); } };
+document.addEventListener("click", e => { const b = e.target.closest("[data-tur]"); if (b) { durum.tur = b.dataset.tur; ciz(); } });
+$("tur").onchange = () => { durum.tur = $("tur").value; ciz(); };
+$("gunduz").onclick = () => { durum.aksam = false; ciz(); };
+$("aksam").onclick = () => { durum.aksam = true; ciz(); };
+$("ozel").oninput = e => { durum.renk = e.target.value.toUpperCase(); durum.ad = "Özel Renk"; ciz(); };
+$("kopyala").onclick = () => {
+  const bitti = m => { $("kopyala").textContent = m; setTimeout(() => $("kopyala").textContent = "Kodu kopyala", 1500); };
+  if (navigator.clipboard) navigator.clipboard.writeText(durum.renk).then(() => bitti("Kopyalandı ✓"), () => bitti(durum.renk));
+  else bitti(durum.renk);
+};
+$("kaydir").oninput = e => {
+  $("eski").style.clipPath = `inset(0 ${100 - e.target.value}% 0 0)`;
+  $("cubuk").style.left = e.target.value + "%";
+};
+$("olc").onclick = () => {
+  const en = Number($("en").value), boy = Number($("boy").value), yuk = Number($("yuk").value);
+  if (en > 0 && boy > 0 && yuk > 0) { $("metrekare").value = Math.round(2 * (en + boy) * yuk); hesapla(); }
+  else $("sonuc").textContent = "En, boy ve yüksekliği girin.";
+};
+$("hesap").onclick = hesapla;
+
+kartela();
+ciz();
+</script>
 </body>
 </html>
